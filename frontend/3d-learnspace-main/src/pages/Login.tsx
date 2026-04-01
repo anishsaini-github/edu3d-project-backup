@@ -37,6 +37,7 @@ export default function Login() {
             if (data.access) {
                 localStorage.setItem("token", data.access);
                 localStorage.setItem("role", data.role);
+                localStorage.setItem("username", username);
 
                 // Redirect based on role or default to dashboard
                 navigate("/dashboard");

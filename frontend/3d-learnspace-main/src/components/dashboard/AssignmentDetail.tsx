@@ -8,6 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import ModelViewer from "@/components/3d/ModelViewer";
+import { showAchievementToast } from "@/utils/achievement";
+import { API_BASE_URL } from "../../config/api";
 
 interface Task {
     id: number;
@@ -196,6 +198,10 @@ const AssignmentDetail = () => {
             if (res.ok) {
                 setHasUnsavedChanges(false);
                 if (status === 'submitted') {
+                    const data = await res.json();
+                    if (data.achievement_earned) {
+                        showAchievementToast(data.achievement_earned);
+                    }
                     alert("Assignment submitted successfully!");
                     navigate("/dashboard/assignments");
                 } else {

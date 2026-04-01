@@ -7,12 +7,6 @@ class User(AbstractUser):
         ('teacher', 'Teacher'),
     )
     role = models.CharField(max_length=10, choices=ROLE_CHOICES)
-    
-    # Teacher Profile Fields
-    profile_photo = models.ImageField(upload_to='profile_photos/', null=True, blank=True)
-    subject_expertise = models.CharField(max_length=200, blank=True, null=True)
-    institution = models.CharField(max_length=200, blank=True, null=True)
-    bio = models.TextField(blank=True, null=True)
 
 
 

@@ -26,14 +26,13 @@ SECRET_KEY = 'django-insecure-3!(*hiys&9zg#@gha4$wu!putf9$j^kom034(oks!_j$k_mys6
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["*"]
-STATIC_URL = "/static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
+ALLOWED_HOSTS = []
 
 
 # Application definition
 
 INSTALLED_APPS = [
+    'daphne',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -42,10 +41,22 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'rest_framework',
- 'corsheaders',
+    'corsheaders',
+    'channels',
 
- 'users',
+    'users',
+    'models3d',
+    'assignments',
+    'achievements',
 ]
+
+ASGI_APPLICATION = 'backend.asgi.application'
+
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels.layers.InMemoryChannelLayer',
+    },
+}
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
@@ -53,16 +64,11 @@ REST_FRAMEWORK = {
     ),
 }
 
-
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
-    "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",
-
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -99,13 +105,6 @@ DATABASES = {
     }
 }
 
-ALLOWED_HOSTS = [
-    "edu3d-project-backup.onrender.com",
-    "localhost",
-    "127.0.0.1",
-]
-DEBUG = False
-STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
@@ -145,12 +144,9 @@ STATIC_URL = 'static/'
 
 AUTH_USER_MODEL = 'users.User'
 CORS_ALLOW_ALL_ORIGINS = True
-
-INSTALLED_APPS += ['models3d', 'assignments']
-
+CSRF_TRUSTED_ORIGINS = ["http://localhost:8080"]
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
-MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
 
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

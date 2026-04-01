@@ -2,10 +2,9 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Calendar, CheckCircle, Clock, TrendingUp, Award, Users, Settings } from "lucide-react";
+import { Calendar, CheckCircle, Clock, TrendingUp, Award, Users } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { format } from "date-fns";
-import TeacherProfileSettings from "./TeacherProfileSettings";
 
 interface TopStudent {
   student: string;
@@ -33,7 +32,6 @@ const TeacherDashboard = () => {
   const navigate = useNavigate();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
-  const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -70,14 +68,6 @@ const TeacherDashboard = () => {
           <h1 className="text-3xl font-bold gradient-text">Teacher Dashboard</h1>
           <p className="text-muted-foreground">Manage your assignments and track student progress</p>
         </div>
-        <Button
-          onClick={() => setSettingsOpen(true)}
-          variant="outline"
-          className="flex items-center gap-2"
-        >
-          <Settings className="w-4 h-4" />
-          Settings
-        </Button>
       </div>
 
       {/* Stats Cards */}
@@ -217,12 +207,6 @@ const TeacherDashboard = () => {
           </div>
         </CardContent>
       </Card>
-
-      {/* Settings Modal */}
-      <TeacherProfileSettings
-        open={settingsOpen}
-        onOpenChange={setSettingsOpen}
-      />
     </div>
   );
 };

@@ -6,7 +6,6 @@ import Register from "@/pages/register";
 
 import ProtectedRoute from "@/routes/ProtectedRoute";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
-import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 
 // Teacher dashboard components
 import TeacherDashboard from "@/components/dashboard/TeacherDashboard";
@@ -16,8 +15,17 @@ import Assignments from "@/components/dashboard/Assignments";
 import AssignmentDetail from "@/components/dashboard/AssignmentDetail";
 import AssignmentSubmissions from "@/components/dashboard/AssignmentSubmissions";
 import Students from "@/components/dashboard/Students";
-import Settings from "@/components/dashboard/Settings";
 import { DashboardHome } from "@/components/dashboard/DashboardLayout";
+
+// New learning flow components
+import ManageSubjects from "@/components/dashboard/ManageSubjects";
+import SubjectLibrary from "@/components/dashboard/SubjectLibrary";
+import SubjectDetail from "@/components/dashboard/SubjectDetail";
+import TopicViewer from "@/components/dashboard/TopicViewer";
+import CollaborationListing from "@/components/dashboard/CollaborationListing";
+import RoomViewer from "@/components/collaboration/RoomViewer";
+import AchievementDashboard from "@/components/dashboard/AchievementDashboard";
+import Leaderboard from "@/components/dashboard/Leaderboard";
 
 function App() {
   return (
@@ -41,28 +49,24 @@ function App() {
           <Route index element={<DashboardHome />} />
 
           {/* Teacher routes */}
+          <Route path="manage-subjects" element={<ManageSubjects />} />
           <Route path="upload" element={<UploadModel />} />
           <Route path="models" element={<MyModels />} />
           <Route path="assignments" element={<Assignments />} />
           <Route path="assignments/:id" element={<AssignmentDetail />} />
           <Route path="assignments/:id/submissions" element={<AssignmentSubmissions />} />
           <Route path="students" element={<Students />} />
-        </Route>
 
-        {/* Settings route (outside dashboard layout to avoid nested sidebar) */}
-        <Route
-          path="/settings"
-          element={
-            <ProtectedRoute>
-              <div className="min-h-screen flex bg-background">
-                <DashboardSidebar />
-                <main className="flex-1 ml-[280px] p-8">
-                  <Settings />
-                </main>
-              </div>
-            </ProtectedRoute>
-          }
-        />
+          {/* Student routes */}
+          <Route path="subjects" element={<SubjectLibrary />} />
+          <Route path="library" element={<SubjectLibrary onlySubscribed={true} />} />
+          <Route path="subjects/:id" element={<SubjectDetail />} />
+          <Route path="topics/:id" element={<TopicViewer />} />
+          <Route path="collaboration" element={<CollaborationListing />} />
+          <Route path="collaboration/:roomId" element={<RoomViewer />} />
+          <Route path="achievements" element={<AchievementDashboard />} />
+          <Route path="leaderboard" element={<Leaderboard />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );

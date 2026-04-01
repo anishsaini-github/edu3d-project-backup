@@ -21,17 +21,21 @@ import { cn } from '@/lib/utils';
 const studentNavItems = [
   { icon: Home, label: 'Dashboard', href: '/dashboard' },
   { icon: BookOpen, label: 'My Subjects', href: '/dashboard/subjects' },
-  { icon: Library, label: '3D Model Library', href: '/library' },
+  { icon: Library, label: '3D Model Library', href: '/dashboard/library' },
   { icon: ClipboardList, label: 'Assignments', href: '/dashboard/assignments' },
   { icon: Users, label: 'Collaboration Room', href: '/dashboard/collaboration' },
   { icon: Trophy, label: 'Achievements', href: '/dashboard/achievements' },
+  { icon: Library, label: 'Leaderboard', href: '/dashboard/leaderboard' },
 ];
 
 const teacherNavItems = [
   { icon: Home, label: 'Dashboard', href: '/dashboard' },
+  { icon: BookOpen, label: 'My Subjects', href: '/dashboard/subjects' },
+  { icon: ClipboardList, label: 'Manage Subjects', href: '/dashboard/manage-subjects' },
   { icon: Upload, label: 'Upload 3D Model', href: '/dashboard/upload' },
   { icon: Library, label: 'My Models', href: '/dashboard/models' },
   { icon: ClipboardList, label: 'Assignments', href: '/dashboard/assignments' },
+  { icon: Users, label: 'Collaboration Room', href: '/dashboard/collaboration' },
   { icon: Users, label: 'Students', href: '/dashboard/students' },
 ];
 
@@ -102,11 +106,6 @@ export function DashboardSidebar({ className }: DashboardSidebarProps) {
 
       {/* Bottom */}
       <div className="p-4 border-t border-sidebar-border space-y-2">
-        <Link to="/settings" className="nav-item">
-          <Settings className="w-5 h-5" />
-          {!collapsed && <span>Settings</span>}
-        </Link>
-
         <button
           className="nav-item w-full text-left"
           onClick={() => {

@@ -11,7 +11,7 @@ class Assignment(models.Model):
     model = models.ForeignKey(Model3D, on_delete=models.CASCADE, related_name='assignments')
     assigned_students = models.ManyToManyField(User, related_name='assigned_tasks', blank=True)
     due_date = models.DateTimeField()
-    tasks = models.JSONField(help_text="List of tasks/questions for the student")
+    tasks = models.TextField(help_text="List of tasks/questions for the student (JSON string)")
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -24,7 +24,7 @@ class Submission(models.Model):
     )
     assignment = models.ForeignKey(Assignment, on_delete=models.CASCADE, related_name='submissions')
     student = models.ForeignKey(User, on_delete=models.CASCADE, related_name='submissions')
-    content = models.JSONField(help_text="Student answers", blank=True, null=True) # Allow blank for initial draft
+    content = models.TextField(help_text="Student answers (JSON string)", blank=True, null=True) # Allow blank for initial draft
     screenshot = models.ImageField(upload_to='submissions/screenshots/', blank=True, null=True)
     grade = models.CharField(max_length=10, blank=True, null=True)
     feedback = models.TextField(blank=True, null=True)

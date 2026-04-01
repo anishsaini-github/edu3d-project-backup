@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 import { Plus, BookOpen, Clock, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { format } from "date-fns";
 import CreateAssignment from "./CreateAssignment";
-import { Link } from "react-router-dom";
 
 interface Assignment {
   id: number;
@@ -49,9 +49,6 @@ const Assignments = () => {
         // Split for students
         if (role === 'student') {
           setDraftAssignments(all.filter(a => a.my_submission?.status === 'draft'));
-          // Show new and submitted in main list? Or just new? 
-          // User asked for "Assigments" and "Drafts". 
-          // Let's put everything else in "Assignments" for now.
           setNewAssignments(all.filter(a => a.my_submission?.status !== 'draft'));
         } else {
           setNewAssignments(all);

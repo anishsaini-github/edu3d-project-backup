@@ -44,13 +44,14 @@ def run_test():
         )
     
     # 3. Create Assignment assigned to Student
+    import json
     assignment = Assignment.objects.create(
         title="Student Assignment Repro",
         description="For student only",
         teacher=teacher,
         model=model,
         due_date=django.utils.timezone.now() + datetime.timedelta(days=1),
-        tasks={"task": "do checks"}
+        tasks=json.dumps({"task": "do checks"})
     )
     assignment.assigned_students.add(student)
     

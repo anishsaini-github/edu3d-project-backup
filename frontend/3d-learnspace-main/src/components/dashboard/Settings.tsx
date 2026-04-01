@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Loader2, Upload } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import { API_BASE_URL } from "@/config/api";
 
 interface TeacherProfileData {
     id: number;
@@ -44,7 +45,7 @@ const Settings = () => {
         const token = localStorage.getItem("token");
 
         try {
-            const response = await fetch("http://127.0.0.1:8000/api/users/profile/", {
+            const response = await fetch(`${API_BASE_URL}/api/users/profile/`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
 
@@ -105,7 +106,7 @@ const Settings = () => {
                 formDataToSend.append("profile_photo", profilePhoto);
             }
 
-            const response = await fetch("http://127.0.0.1:8000/api/users/profile/update/", {
+            const response = await fetch(`${API_BASE_URL}/api/users/profile/update/`, {
                 method: "PUT",
                 headers: {
                     Authorization: `Bearer ${token}`,

@@ -22,7 +22,7 @@ class Migration(migrations.Migration):
                 ('title', models.CharField(max_length=255)),
                 ('description', models.TextField()),
                 ('due_date', models.DateTimeField()),
-                ('tasks', models.JSONField(help_text='List of tasks/questions for the student')),
+                ('tasks', models.TextField(help_text='List of tasks/questions for the student')),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('assigned_students', models.ManyToManyField(blank=True, related_name='assigned_tasks', to=settings.AUTH_USER_MODEL)),
                 ('model', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='assignments', to='models3d.model3d')),
@@ -33,7 +33,7 @@ class Migration(migrations.Migration):
             name='Submission',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('content', models.JSONField(help_text='Student answers')),
+                ('content', models.TextField(help_text='Student answers')),
                 ('screenshot', models.ImageField(blank=True, null=True, upload_to='submissions/screenshots/')),
                 ('grade', models.CharField(blank=True, max_length=10, null=True)),
                 ('feedback', models.TextField(blank=True, null=True)),

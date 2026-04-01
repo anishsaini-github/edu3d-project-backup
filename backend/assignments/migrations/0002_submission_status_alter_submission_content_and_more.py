@@ -18,7 +18,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='submission',
             name='content',
-            field=models.JSONField(blank=True, help_text='Student answers', null=True),
+            field=models.TextField(blank=True, help_text='Student answers', null=True),
         ),
         migrations.AlterField(
             model_name='submission',

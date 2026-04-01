@@ -34,6 +34,7 @@ urlpatterns = [
     path('api/users/', include('users.urls')),
     path('api/models/', include('models3d.urls')),
     path('api/', include('assignments.urls')),
+    path('api/achievements/', include('achievements.urls')),
 ]
 
 

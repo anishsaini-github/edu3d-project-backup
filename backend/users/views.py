@@ -1,13 +1,13 @@
 from django.shortcuts import render
-from rest_framework.parsers import MultiPartParser, FormParser
-
-# Create your views here.
-
-
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from .serializers import RegisterSerializer
+from rest_framework_simplejwt.views import TokenObtainPairView
+from .serializers import CustomTokenObtainPairSerializer
+from rest_framework import generics, permissions
+from .models import Model3D, User
+from .serializers import Model3DSerializer, UserSerializer
 
 class RegisterView(APIView):
     def post(self, request):
@@ -19,21 +19,15 @@ class RegisterView(APIView):
                 status=status.HTTP_201_CREATED
             )
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-from rest_framework_simplejwt.views import TokenObtainPairView
-from .serializers import CustomTokenObtainPairSerializer
 
 class CustomTokenObtainPairView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
-from rest_framework import generics, permissions
-from .models import Model3D, User
-from .serializers import Model3DSerializer, UserSerializer, TeacherProfileSerializer
 
 class Model3DListCreateView(generics.ListCreateAPIView):
     serializer_class = Model3DSerializer
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        # 🔥 teacher sirf apne models dekhe
         return Model3D.objects.filter(uploaded_by=self.request.user)
 
     def perform_create(self, serializer):
@@ -45,18 +39,3 @@ class StudentListView(generics.ListAPIView):
 
     def get_queryset(self):
         return User.objects.filter(role='student')
-
-class TeacherProfileView(generics.RetrieveAPIView):
-    serializer_class = TeacherProfileSerializer
-    permission_classes = [permissions.IsAuthenticated]
-
-    def get_object(self):
-        return self.request.user
-
-class TeacherProfileUpdateView(generics.UpdateAPIView):
-    serializer_class = TeacherProfileSerializer
-    permission_classes = [permissions.IsAuthenticated]
-    parser_classes = [MultiPartParser, FormParser]
-
-    def get_object(self):
-        return self.request.user

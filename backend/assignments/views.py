@@ -2,6 +2,7 @@ from rest_framework import viewsets, permissions, status
 from rest_framework.response import Response
 from .models import Assignment, Submission
 from .serializers import AssignmentSerializer, SubmissionSerializer
+from achievements.logic import track_assignment_submission
 from rest_framework.decorators import action
 
 class IsTeacherOrReadOnly(permissions.BasePermission):
@@ -100,7 +101,32 @@ class SubmissionViewSet(viewsets.ModelViewSet):
             # But if they call POST, let's error or handle gracefully.
             raise serializers.ValidationError("Submission already exists. Please update it.")
 
-        serializer.save(student=self.request.user)
+        instance = serializer.save(student=self.request.user)
+        
+        if instance.status == 'submitted':
+            earned, data = track_assignment_submission(self.request.user)
+            # Add earned data to response if possible
+            self.request._achievement_earned = data if earned else None
+
+    def perform_update(self, serializer):
+        old_status = self.get_object().status
+        instance = serializer.save()
+        
+        if old_status != 'submitted' and instance.status == 'submitted':
+            earned, data = track_assignment_submission(self.request.user)
+            self.request._achievement_earned = data if earned else None
+
+    def create(self, request, *args, **kwargs):
+        response = super().create(request, *args, **kwargs)
+        if hasattr(request, '_achievement_earned') and request._achievement_earned:
+            response.data['achievement_earned'] = request._achievement_earned
+        return response
+
+    def update(self, request, *args, **kwargs):
+        response = super().update(request, *args, **kwargs)
+        if hasattr(request, '_achievement_earned') and request._achievement_earned:
+            response.data['achievement_earned'] = request._achievement_earned
+        return response
 
     def get_queryset(self):
         user = self.request.user
